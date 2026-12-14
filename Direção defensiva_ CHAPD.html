@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Direção defensiva: CHAPD</title>
+<meta name="claude:search" content="Site informativo em português sobre direção defensiva. Explica o que ela é e dedica uma página a cada letra da sigla CHAPD: Conhecimento, Habilidade, Atenção, Previsão e Decisão, com exemplos do trânsito, quadros e bibliografia. Visual de placa de trânsito, em amarelo e cinza-asfalto, com faixa tracejada no cabeçalho.">
+<style>
+/* Cores do site (claro e escuro). Mexendo aqui, muda o site inteiro. */
+:root {
+  --papel: #ffffff; --tinta: #000000; --suave: #4a4a4a; --linha: #cfd3d6; --fundo-caixa: #f3f4f5;
+  --asfalto: #20262b; --amarelo: #f5c400; --destaque: #8a6a00;
+  box-sizing: border-box; color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --papel: #15191c; --tinta: #eef0f1; --suave: #b6bcc0; --linha: #3a4146; --fundo-caixa: #1e2427; --destaque: #f5c400; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --papel: #15191c; --tinta: #eef0f1; --suave: #b6bcc0; --linha: #3a4146; --fundo-caixa: #1e2427; --destaque: #f5c400; color-scheme: dark; }
+
+/* Base da página */
+html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body { min-height: 100%; margin: 0; display: flex; flex-direction: column; background: var(--papel); color: var(--tinta); font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+a { color: var(--destaque); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+.miolo { width: 100%; max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Cabeçalho: asfalto com a faixa tracejada embaixo */
+header { background: var(--asfalto); color: #fff; border-bottom: 5px dashed var(--amarelo); }
+.marca { display: flex; align-items: center; gap: .9rem; padding: 1.3rem 0 .9rem; }
+.marca svg { flex: none; width: 3.2rem; height: 3.2rem; }
+.marca h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+.marca p { margin: .1rem 0 0; color: #d4dade; font-size: .9rem; text-indent: 0; text-align: left; }
+header nav { display: flex; flex-wrap: wrap; gap: .4rem; padding-bottom: .9rem; }
+header nav a { color: #fff; text-decoration: none; padding: .3rem .8rem; border-radius: 999px; }
+header nav a:hover { background: rgba(255, 255, 255, .16); }
+header nav a[aria-current="page"] { background: var(--amarelo); color: #1b1b1b; font-weight: bold; }
+
+/* Conteúdo */
+main { flex: 1; padding: 1.8rem 0 3rem; }
+section[hidden] { display: none; }
+h2 { margin: 0 0 1rem; padding-bottom: .5rem; font-size: 1.6rem; line-height: 1.25; border-bottom: 4px solid var(--amarelo); }
+h3 { margin: 1.8rem 0 .6rem; font-size: 1.15rem; color: var(--destaque); }
+p { margin: 0 0 1rem; text-align: justify; text-indent: 1.25cm; }
+p.sem-recuo, .nota { text-indent: 0; }
+.nota { color: var(--suave); font-size: .92rem; border-left: 4px solid var(--linha); padding-left: .8rem; text-align: left; }
+ul, ol { padding-left: 1.4rem; }
+li { margin-bottom: .45rem; }
+
+/* As placas C H A P D da página inicial */
+.placas { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .9rem; margin: 1.2rem 0 1.8rem; }
+.placa { display: block; text-align: center; padding: 1rem .6rem; border-radius: 18px; background: var(--amarelo); color: #1b1b1b; text-decoration: none; border: 3px solid #1b1b1b; box-shadow: inset 0 0 0 3px var(--amarelo), inset 0 0 0 5px #1b1b1b; }
+.placa b { display: block; font-size: 3.4rem; line-height: 1; }
+.placa span { display: block; margin-top: .3rem; font-weight: bold; font-size: .95rem; }
+.placa:hover { transform: translateY(-3px); }
+.dica { margin: 1.4rem 0; padding: 1rem 1.2rem; border-radius: 14px; background: var(--fundo-caixa); border-left: 5px solid var(--amarelo); }
+.dica strong { display: block; margin-bottom: .3rem; color: var(--destaque); }
+.passar { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
+
+/* Quadros no padrão do manual do TCC, com cantos arredondados */
+.quadro-wrap { margin: 1.5rem 0; overflow-x: auto; }
+.legenda { margin-bottom: .5rem; font-weight: bold; font-size: .92rem; text-align: center; }
+.fonte { margin-top: .4rem; font-size: .85rem; text-align: center; }
+table.quadro { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid var(--asfalto); border-radius: 16px; overflow: hidden; font-size: .95rem; line-height: 1.3; }
+table.quadro th, table.quadro td { padding: .6rem .9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linha); }
+table.quadro thead th { background: var(--asfalto); color: #fff; border-bottom: 0; }
+table.quadro tbody tr:nth-child(even) { background: var(--fundo-caixa); }
+table.quadro tbody tr:last-child td { border-bottom: 0; }
+table.quadro tbody td:first-child { font-weight: bold; }
+
+ol.refs { padding-left: 0; list-style: none; }
+ol.refs li { text-align: left; }
+footer { background: var(--asfalto); color: #d4dade; font-size: .85rem; padding: 1.1rem 0 1.6rem; }
+</style>
+</head>
+<body>
+
+<!-- Cabeçalho: placa de alerta, título e menu -->
+<header>
+  <div class="miolo">
+    <div class="marca">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Placa de alerta">
+        <polygon points="32,4 60,32 32,60 4,32" fill="#f5c400" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="29" y="18" width="6" height="22" rx="3" fill="#1b1b1b"/>
+        <circle cx="32" cy="47" r="3.6" fill="#1b1b1b"/>
+      </svg>
+      <div>
+        <h1>Direção defensiva</h1>
+        <p>CHAPD: cinco elementos para dirigir com segurança</p>
+      </div>
+    </div>
+    <nav aria-label="Páginas do site">
+      <a href="#inicio">Início</a>
+      <a href="#o-que-e">O que é</a>
+      <a href="#conhecimento">Conhecimento</a>
+      <a href="#habilidade">Habilidade</a>
+      <a href="#atencao">Atenção</a>
+      <a href="#previsao">Previsão</a>
+      <a href="#decisao">Decisão</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#bibliografia">Bibliografia</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Conteúdo: cada <section> é uma página do site -->
+<main class="miolo">
+
+  <!-- Página: Início -->
+  <section id="inicio">
+    <h2>Dirigir bem é prevenir</h2>
+    <p>Você já passou por um momento no trânsito em que um segundo de distração poderia ter virado acidente? A direção defensiva existe para evitar que isso aconteça. Este site explica o que ela é e apresenta os cinco elementos que a formam, reunidos na sigla CHAPD.</p>
+    <h3>Os cinco elementos</h3>
+    <div class="placas">
+      <a class="placa" href="#conhecimento"><b>C</b><span>Conhecimento</span></a>
+      <a class="placa" href="#habilidade"><b>H</b><span>Habilidade</span></a>
+      <a class="placa" href="#atencao"><b>A</b><span>Atenção</span></a>
+      <a class="placa" href="#previsao"><b>P</b><span>Previsão</span></a>
+      <a class="placa" href="#decisao"><b>D</b><span>Decisão</span></a>
+    </div>
+    <div class="dica"><strong>Você sabia?</strong>Segundo a Organização Mundial da Saúde, 90% dos acidentes de trânsito são causados por falhas humanas, 6% por más condições das vias e 4% por falhas mecânicas (OMS apud DETRAN-RJ, 2021).</div>
+    <p class="nota">Este site é o produto de um Trabalho de Conclusão de Curso. Saiba mais na página <a href="#sobre">Sobre o projeto</a>.</p>
+  </section>
+
+  <!-- Página: O que é direção defensiva -->
+  <section id="o-que-e" hidden>
+    <h2>O que é direção defensiva</h2>
+    <h3>Definição</h3>
+    <p>A direção defensiva é um conjunto de técnicas que prepara o condutor para dirigir de modo a evitar acidentes, ou reduzir sua ocorrência, mesmo diante de condições adversas ou de erros de outros condutores e de pedestres (DETRAN-RJ, 2021).</p>
+    <h3>Por que ela importa</h3>
+    <p>Como a maior parte dos acidentes vem de falhas humanas (OMS apud DETRAN-RJ, 2021), o comportamento do condutor faz diferença. Entre essas falhas estão a imprudência, que é deixar de respeitar normas e técnicas de segurança, a negligência, que é agir com desleixo, e a imperícia, que é a falta de domínio da prática de dirigir (DETRAN-RJ, 2021).</p>
+    <h3>Os cinco elementos: CHAPD</h3>
+    <p>A direção defensiva se apoia em cinco elementos, que o Quadro 1 resume. Cada um tem uma página neste site.</p>
+    <div class="quadro-wrap">
+      <div class="legenda">QUADRO 1: Os elementos da direção defensiva (CHAPD)</div>
+      <table class="quadro">
+        <thead><tr><th>Letra e elemento</th><th>Ideia central</th></tr></thead>
+        <tbody>
+          <tr><td>C: Conhecimento</td><td>Saber as leis, os riscos e as condições do caminho.</td></tr>
+          <tr><td>H: Habilidade</td><td>Saber manejar os controles do veículo e executar as manobras.</td></tr>
+          <tr><td>A: Atenção</td><td>Manter o foco o tempo todo, porque uma situação difícil pode surgir a qualquer momento.</td></tr>
+          <tr><td>P: Previsão</td><td>Antecipar, com bastante antecedência, como o trânsito vai se desenvolver e quais riscos virão.</td></tr>
+          <tr><td>D: Decisão</td><td>Reconhecer as alternativas e escolher a tempo a mais adequada.</td></tr>
+        </tbody>
+      </table>
+      <div class="fonte">Fonte: adaptado de DETRAN-RJ (2021).</div>
+    </div>
+    <h3>Condições adversas</h3>
+    <p>São as situações desfavoráveis que o condutor pode encontrar. O DETRAN-RJ (2021) as agrupa em condutor, tempo, via, veículo, trânsito e luz, e lembra que elas geralmente não aparecem isoladas, o que aumenta o risco de acidentes.</p>
+    <nav class="passar" aria-label="Navegação entre páginas"><a href="#inicio">← Início</a><a href="#conhecimento">C: Conhecimento →</a></nav>
+  </section>
+
+  <!-- Página: C, Conhecimento -->
+  <section id="conhecimento" hidden>
+    <h2>C: Conhecimento</h2>
+    <p>O conhecimento é a base da direção defensiva. Ele envolve conhecer as leis de trânsito, os riscos a que estamos expostos e as condições do caminho (DETRAN-RJ, 2021).</p>
+    <h3>O que um condutor precisa saber</h3>
+    <ul>
+      <li>As regras de circulação e a sinalização.</li>
+      <li>As condições adversas, como chuva, neblina, má iluminação e vias em mau estado.</li>
+      <li>O básico do veículo. Os itens de manutenção que afetam diretamente a segurança são direção, freios, suspensão, pneus, luzes, limpador de para-brisa e buzina (DETRAN-RJ, 2021).</li>
+    </ul>
+    <h3>Um exemplo: a velocidade máxima</h3>
+    <p>Quando não há placa indicando outro limite, o Código de Trânsito Brasileiro define a velocidade máxima de cada tipo de via, como mostra o Quadro 2.</p>
+    <div class="quadro-wrap">
+      <div class="legenda">QUADRO 2: Velocidade máxima quando não há sinalização</div>
+      <table class="quadro">
+        <thead><tr><th>Tipo de via</th><th>Velocidade (km/h)</th></tr></thead>
+        <tbody>
+          <tr><td>Urbana: trânsito rápido</td><td>80</td></tr>
+          <tr><td>Urbana: arterial</td><td>60</td></tr>
+          <tr><td>Urbana: coletora</td><td>40</td></tr>
+          <tr><td>Urbana: local</td><td>30</td></tr>
+          <tr><td>Rodovia de pista dupla: automóveis, camionetas e motocicletas</td><td>110</td></tr>
+          <tr><td>Rodovia de pista simples: automóveis, camionetas e motocicletas</td><td>100</td></tr>
+          <tr><td>Rodovias: demais veículos</td><td>90</td></tr>
+          <tr><td>Estradas (vias rurais sem pavimento)</td><td>60</td></tr>
+        </tbody>
+      </table>
+      <div class="fonte">Fonte: adaptado de DETRAN-RJ (2021).</div>
+    </div>
+    <p class="nota">Os valores seguem a fonte, publicada em 2021. Confira sempre a sinalização da via e a legislação em vigor.</p>
+    <nav class="passar" aria-label="Navegação entre páginas"><a href="#o-que-e">← O que é</a><a href="#habilidade">H: Habilidade →</a></nav>
+  </section>
+
+  <!-- Página: H, Habilidade -->
+  <section id="habilidade" hidden>
+    <h2>H: Habilidade</h2>
+    <p>A habilidade é a capacidade de manejar os controles do veículo e de executar as manobras necessárias (DETRAN-RJ, 2021). Ela se fortalece com a prática.</p>
+    <h3>Antes de sair</h3>
+    <ul>
+      <li>Fazer uma breve revisão do veículo e conferir se há combustível suficiente.</li>
+      <li>Regular o banco para que os braços fiquem levemente flexionados e os pedais, ao alcance.</li>
+      <li>Ajustar os retrovisores para reduzir os pontos cegos.</li>
+      <li>Colocar o cinto de segurança e pedir que os passageiros façam o mesmo.</li>
+    </ul>
+    <p class="nota">Fonte: adaptado de DETRAN-RJ (2021).</p>
+    <h3>Ao conduzir</h3>
+    <p>Usar as duas mãos no volante e evitar arrancadas bruscas são cuidados básicos. Nas curvas, o recomendado é reduzir a velocidade antes de entrar, fazer movimentos suaves no volante e acelerar aos poucos. Nas descidas, mantém-se uma marcha engrenada e o motor ligado, para que os freios funcionem bem (DETRAN-RJ, 2021).</p>
+    <h3>Um exemplo: pneu que estoura</h3>
+    <p>Se um pneu dianteiro estourar, o veículo puxa forte para o lado dele. A orientação é segurar firme o volante até o carro perder velocidade e só depois frear aos poucos (DETRAN-RJ, 2021).</p>
+    <nav class="passar" aria-label="Navegação entre páginas"><a href="#conhecimento">← C: Conhecimento</a><a href="#atencao">A: Atenção →</a></nav>
+  </section>
+
+  <!-- Página: A, Atenção -->
+  <section id="atencao" hidden>
+    <h2>A: Atenção</h2>
+    <p>Dirigir com atenção constante é essencial, porque uma situação difícil pode acontecer a qualquer momento (DETRAN-RJ, 2021).</p>
+    <h3>O que tira a atenção</h3>
+    <ul>
+      <li>Celular, fumo, problemas pessoais e conversas.</li>
+      <li>A fadiga, que afeta as decisões, retarda os reflexos e prejudica a visão.</li>
+      <li>Estados emocionais, como pressa, raiva, fome e dor.</li>
+    </ul>
+    <p class="nota">Fonte: adaptado de DETRAN-RJ (2021).</p>
+    <h3>Como proteger a atenção</h3>
+    <p>Dormir e se alimentar com regularidade ajuda a reduzir os efeitos da fadiga, e em viagens longas é recomendável planejar as paradas para descanso, como uma pausa de 20 minutos a cada 2 horas (DETRAN-RJ, 2021). O álcool também compromete os reflexos e a capacidade de avaliar riscos, por isso quem bebe não deve dirigir.</p>
+    <div class="dica"><strong>Na prática</strong>Percebeu que a atenção está falhando? Pare em um local seguro e descanse antes de continuar (DETRAN-RJ, 2021).</div>
+    <nav class="passar" aria-label="Navegação entre páginas"><a href="#habilidade">← H: Habilidade</a><a href="#previsao">P: Previsão →</a></nav>
+  </section>
+
+  <!-- Página: P, Previsão -->
+  <section id="previsao" hidden>
+    <h2>P: Previsão</h2>
+    <p>Prever é antecipar, com bastante antecedência, como o trânsito vai se desenvolver e quais riscos podem surgir (DETRAN-RJ, 2021).</p>
+    <h3>O método básico de prevenção</h3>
+    <ol>
+      <li><strong>Veja:</strong> antecipe o perigo.</li>
+      <li><strong>Pense:</strong> descubra o que fazer.</li>
+      <li><strong>Aja:</strong> não espere para ver o que vai acontecer, aja a tempo.</li>
+    </ol>
+    <p class="nota">Fonte: adaptado de DETRAN-RJ (2021).</p>
+    <h3>Um exemplo: a distância de segurança</h3>
+    <p>Quem mantém distância do veículo da frente observa melhor os sinais e as intenções dos outros condutores e tem tempo de decidir (DETRAN-RJ, 2021). Um jeito de avaliar essa distância é a regra dos dois segundos: quando o carro da frente passar por um ponto fixo, como um poste, conte “dois mil e um, dois mil e dois”. Se o seu carro chegar ao ponto antes do fim da contagem, está perto demais. Com chuva, o tempo sobe para quatro segundos (DETRAN-RJ, 2021).</p>
+    <nav class="passar" aria-label="Navegação entre páginas"><a href="#atencao">← A: Atenção</a><a href="#decisao">D: Decisão →</a></nav>
+  </section>
+
+  <!-- Página: D, Decisão -->
+  <section id="decisao" hidden>
+    <h2>D: Decisão</h2>
+    <p>A decisão é reconhecer as alternativas disponíveis e saber escolher, a tempo, a que mais convém (DETRAN-RJ, 2021).</p>
+    <h3>O tempo de reação</h3>
+    <p>É o tempo gasto desde que o perigo é visto até o condutor tomar alguma providência. O DETRAN-RJ (2021) explica que ele passa por quatro fases, chamadas de percepção, identificação, elaboração e vontade, e que dois segundos correspondem aproximadamente ao tempo médio.</p>
+    <h3>As distâncias até parar</h3>
+    <p>Decidir a tempo depende de entender quanto o veículo precisa para parar, como resume o Quadro 3.</p>
+    <div class="quadro-wrap">
+      <div class="legenda">QUADRO 3: Distâncias envolvidas em uma parada</div>
+      <table class="quadro">
+        <thead><tr><th>Distância</th><th>O que é</th></tr></thead>
+        <tbody>
+          <tr><td>De percepção e reação</td><td>Percorrida desde que o condutor vê o obstáculo até pisar no freio.</td></tr>
+          <tr><td>De frenagem</td><td>Percorrida desde que o condutor pisa no freio até o veículo parar.</td></tr>
+          <tr><td>Total de parada</td><td>A soma das duas anteriores.</td></tr>
+        </tbody>
+      </table>
+      <div class="fonte">Fonte: adaptado de DETRAN-RJ (2021).</div>
+    </div>
+    <h3>Exemplos de decisões certas</h3>
+    <ul>
+      <li><strong>Aquaplanagem</strong> (quando os pneus perdem contato com a pista, sobre uma lâmina de água): manter o volante como estava, tirar o pé do acelerador e não frear bruscamente.</li>
+      <li><strong>Traseira derrapando:</strong> tirar o pé do acelerador e virar o volante para o lado para onde a traseira escorrega. Nunca pisar no freio nesse momento.</li>
+    </ul>
+    <p class="nota">Fonte: adaptado de DETRAN-RJ (2021).</p>
+    <nav class="passar" aria-label="Navegação entre páginas"><a href="#previsao">← P: Previsão</a><a href="#sobre">Sobre o projeto →</a></nav>
+  </section>
+
+  <!-- Página: Sobre o projeto -->
+  <section id="sobre" hidden>
+    <h2>Sobre o projeto</h2>
+    <p>Este site é o produto do Trabalho de Conclusão de Curso de Leonel Oliveira Loureiro, do Curso Técnico em Informática para Internet do Centro de Educação Profissional Ezequiel Ferreira Lima (CEPEF), em Campo Grande - MS.</p>
+    <p>O objetivo é explicar, de forma simples e com fonte, o que é direção defensiva e cada um dos cinco elementos da sigla CHAPD.</p>
+  </section>
+
+  <!-- Página: Bibliografia -->
+  <section id="bibliografia" hidden>
+    <h2>Bibliografia</h2>
+    <p class="sem-recuo">As obras usadas neste site aparecem em ordem alfabética, de acordo com as normas da ABNT.</p>
+    <ol class="refs">
+      <li>DETRAN-RJ. Departamento de Trânsito do Estado do Rio de Janeiro. Renovação da CNH: conteúdo e provas simuladas. Rio de Janeiro: DETRAN-RJ, 2021. Disponível em: &lt;https://www5.detran.rj.gov.br/_include/on_line/cartilha/cartilha.pdf&gt;. Acesso em: 14 dez. 2026.</li>
+    </ol>
+  </section>
+
+</main>
+
+<!-- Rodapé -->
+<footer>
+  <div class="miolo">Produto do Trabalho de Conclusão de Curso, Curso Técnico em Informática para Internet, Centro de Educação Profissional Ezequiel Ferreira Lima (CEPEF).</div>
+</footer>
+
+<script>
+  // Navegação: o site é uma página só, e cada "página" é uma <section>.
+  // O que vem depois do # no endereço diz qual seção aparece.
+  (function () {
+    var paginas = ["inicio", "o-que-e", "conhecimento", "habilidade", "atencao", "previsao", "decisao", "sobre", "bibliografia"];
+    var titulos = {
+      "inicio": "Início", "o-que-e": "O que é direção defensiva", "conhecimento": "C: Conhecimento",
+      "habilidade": "H: Habilidade", "atencao": "A: Atenção", "previsao": "P: Previsão",
+      "decisao": "D: Decisão", "sobre": "Sobre o projeto", "bibliografia": "Bibliografia"
+    };
+
+    function mostrarPagina() {
+      var atual = (location.hash || "").replace("#", "");
+      if (paginas.indexOf(atual) < 0) atual = "inicio"; // endereço estranho? volta pro início
+
+      paginas.forEach(function (id) {
+        var secao = document.getElementById(id);
+        if (secao) secao.hidden = (id !== atual);
+      });
+
+      // marca no menu qual página está aberta
+      document.querySelectorAll("header nav a").forEach(function (link) {
+        if (link.getAttribute("href") === "#" + atual) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+
+      document.title = titulos[atual] + " – Direção defensiva: CHAPD";
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", mostrarPagina);
+    mostrarPagina();
+  })();
+</script>
+</body>
+</html>
